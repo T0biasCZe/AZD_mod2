@@ -2,7 +2,7 @@ package com.tobikcze.azd_mod.blocks.Cross;
 
 import com.tobikcze.azd_mod.azd_mod;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockContainer;
+import com.tobikcze.azd_mod.blocks.TechnicalBlock;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
@@ -12,7 +12,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-public class CrossBlock extends BlockContainer {
+public class CrossBlock extends TechnicalBlock {
 
     public CrossBlock() {
         super(Material.iron);
