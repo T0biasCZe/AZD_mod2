@@ -2,7 +2,7 @@ package com.tobikcze.azd_mod.blocks.AZDBlock1;
 
 import com.tobikcze.azd_mod.azd_mod;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockContainer;
+import com.tobikcze.azd_mod.blocks.TechnicalBlock;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
@@ -11,7 +11,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-public class AZDBlock extends BlockContainer {
+public class AZDBlock extends TechnicalBlock {
 
     public AZDBlock() {
         super(Material.iron);
