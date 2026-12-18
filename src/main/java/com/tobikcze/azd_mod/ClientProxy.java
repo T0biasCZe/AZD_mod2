@@ -7,11 +7,14 @@ import com.tobikcze.azd_mod.blocks.Barrier.RenderTileEntityBarrier;
 import com.tobikcze.azd_mod.blocks.Cross.RenderTileEntityCross;
 import com.tobikcze.azd_mod.blocks.Cross.TileEntityCross;
 import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.block.Block;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -62,6 +65,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
+        hideTechnicalBlocksInNei();
         MinecraftForge.EVENT_BUS.register(new RenderTileEntityAZD());
         MinecraftForge.EVENT_BUS.register(new RenderTileEntityBarrier());
         MinecraftForge.EVENT_BUS.register(new RenderTileEntityCross());
@@ -70,4 +74,26 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(new RenderTileEntityBarrier());
     }
 
+    private void hideTechnicalBlocksInNei() {
+        if (!Loader.isModLoaded("NotEnoughItems")) {
+            return;
+        }
+
+        try {
+            // NEI is optional, so avoid a hard dependency on its API.
+            java.lang.reflect.Method hideItem = Class.forName("codechicken.nei.api.API")
+                    .getMethod("hideItem", ItemStack.class);
+            Block[] blocks = {
+                    azdBlock, azdBlock1, azdBlock2, azdBlock3,
+                    barrierBlock0, barrierBlock1, barrierBlock2, barrierBlock3,
+                    crossBlock, crossBlock1, crossBlock2, crossBlock3
+            };
+            for (Block block : blocks) {
+                hideItem.invoke(null, new ItemStack(block, 1, Short.MAX_VALUE));
+            }
+        } catch (ReflectiveOperationException e) {
+            System.err.println("AZD: Could not hide technical blocks in NEI.");
+            e.printStackTrace();
+        }
+    }
 }
